@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "cloud_api_base_url": "https://rtmeeting.samnach52.workers.dev",
+  "verified_on_account": true,
+  "notes": "Gemini va Groq da doi chieu truc tiep tren dashboard ngay 29/12/2026 (Default Gemini Project & Groq Personal). Rieng Cloudflare can dang nhap de xac minh workers.dev/R2.",
+  "storage": {
+    "r2_free_bytes": 10000000000,
+    "warn_percent_soft": 70,
+    "warn_percent_hard": 90,
+    "block_upload_percent": 95,
+    "default_audio_retention_days": 30,
+    "trash_retention_days": 30,
+    "access_log_retention_days": 90
+  },
+  "audio": {
+    "capture_sample_rate": 16000,
+    "silero_vad_model": "models/silero_vad.onnx",
+    "chunk_seconds": 300,
+    "ring_buffer_seconds": 60,
+    "storage_format": "ogg_opus",
+    "opus_bitrate_bps": 32000,
+    "vad_pad_ms": 400,
+    "vad_merge_gap_ms": 800,
+    "echo_max_lag_ms": 300,
+    "echo_token_overlap_threshold": 0.65
+  },
+  "engines": {
+    "stt": {
+      "gipformer": {
+        "enabled": true,
+        "variant": "v1.5",
+        "license": "CC BY-NC 4.0 (personal non-commercial; switch to v1.0 MIT for commercial)",
+        "model_dir": "models/gipformer1.5-68M-rnnt",
+        "is_local": true,
+        "allowed_for_confidential": true
+      },
+      "gemini_transcribe": {
+        "enabled": true,
+        "model": "gemini-transcribe-1",
+        "alt_model_fallback": "gemini-3.5-transcribe",
+        "api_endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+        "rpm": 30,
+        "rpd": 300,
+        "tpm": 100000,
+        "alt_limits_gemini_3_5_transcribe": { "rpm": 3, "tpm": 10000, "rpd": 25 },
+        "audio_tokens_per_sec": 32,
+        "diarization_max_minutes": 12,
+        "diarization_overlap_minutes": 2,
+        "diarization_max_speakers": 8,
+        "note_custom_vocab": "Theo tai lieu chinh thuc, custom_vocabulary KHONG tuong thich voi diarization_mode hoac timestamp_granularities=word. Mac dinh bat verbatim+diarization+word timestamps va truyen tu dien o buoc LLM.",
+        "is_local": false,
+        "allowed_for_confidential": false
+      },
+      "groq_whisper": {
+        "enabled": true,
+        "model": "whisper-large-v3",
+        "api_endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+        "rpm": 10,
+        "rpd": 100,
+        "ash_seconds_per_hour": 1800,
+        "asd_seconds_per_day": 7200,
+        "max_file_bytes": 25000000,
+        "min_billed_seconds": 10,
+        "target_chunk_seconds": 240,
+        "is_local": false,
+        "allowed_for_confidential": false
+      },
+      "workers_ai_whisper": {
+        "enabled": true,
+        "model": "@cf/openai/whisper-large-v3-turbo",
+        "neurons_per_audio_minute": 46.63,
+        "daily_neurons_budget_shared": 10000,
+        "safe_daily_neurons_cap": 9500,
+        "supports_word_timestamps": false,
+        "is_local": false,
+        "allowed_for_confidential": true
+      },
+      "phowhisper_local": {
+        "enabled": false,
+        "is_local": true,
+        "allowed_for_confidential": true
+      },
+      "chunkformer_local": {
+        "enabled": false,
+        "license": "CC BY-NC 4.0",
+        "is_local": true,
+        "allowed_for_confidential": true
+      }
+    },
+    "diarization": {
+      "local_pyannote_model": "models/sherpa-onnx-pyannote-segmentation-3-0/model.onnx",
+      "local_embedding_model": "models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+      "max_single_pass_minutes": 30
+    },
+    "llm": {
+      "gemini_primary": {
+        "model": "gemini-helium",
+        "rpm": 5,
+        "tpm": 250000,
+        "rpd": 20,
+        "allowed_for_confidential": false
+      },
+      "gemini_fallback": {
+        "model": "gemini-3.5-flash-lite",
+        "rpm": 15,
+        "tpm": 250000,
+        "rpd": 500,
+        "allowed_for_confidential": false
+      },
+      "groq_fallback": {
+        "model": "openai/gpt-oss-120b",
+        "api_endpoint": "https://api.groq.com/openai/v1/chat/completions",
+        "rpm": 10,
+        "rpd": 100,
+        "tpm": 8000,
+        "tpd": 200000,
+        "max_chunk_vi_words": 1300,
+        "allowed_for_confidential": false
+      },
+      "workers_ai_extract": {
+        "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+        "neurons_per_1m_in": 4636,
+        "neurons_per_1m_out": 30455,
+        "allowed_for_confidential": true
+      },
+      "workers_ai_synthesize": {
+        "model": "@cf/openai/gpt-oss-120b",
+        "neurons_per_1m_in": 31818,
+        "neurons_per_1m_out": 68182,
+        "allowed_for_confidential": true
+      },
+      "ollama_local": {
+        "enabled": false,
+        "endpoint": "http://127.0.0.1:11434",
+        "model": "qwen2.5:7b",
+        "allowed_for_confidential": true
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+name = "rtmeeting"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rtmeeting-db"
+database_id = "a75730cb-42af-4a99-9738-77c65bc8a2d2"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "AUDIO_BUCKET"
+bucket_name = "rtmeeting-private"
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["30 0 * * *"]
+
+[vars]
+APP_BASE_URL = "https://rtmeeting.samnach52.workers.dev"
+R2_BUCKET_NAME = "rtmeeting-private"
+R2_MAX_FREE_BYTES = "10000000000"
+R2_BLOCK_PERCENT = "95"
+WORKERS_AI_SAFE_NEURONS_PER_DAY = "9500"
+DEFAULT_AUDIO_RETENTION_DAYS = "30"
+TRASH_RETENTION_DAYS = "30"
+ACCESS_LOG_RETENTION_DAYS = "90"
+# Admin email (chu so huu dau tien dang nhap Google se duoc gan role admin neu khop)
+ADMIN_EMAIL = "samnach52@gmail.com"
+# Chi bat = "true" khi test local tren wrangler dev (tuyet doi KHONG bat tren production!)
+ALLOW_DEV_AUTH = "false"

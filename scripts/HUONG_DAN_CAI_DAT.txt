@@ -1,0 +1,76 @@
+====================================================================
+  SỔ HỌP (RTMeeting) — HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG NHANH CHO NHÓM
+====================================================================
+
+Ứng dụng đã đóng gói đầy đủ (không cần cài thêm .NET hay phần mềm phụ).
+Mỗi thành viên trong nhóm đều có thể giải nén và tự ghi âm cuộc họp
+ngay trên máy Windows 10/11 (64-bit) của mình.
+
+--------------------------------------------------------------------
+BƯỚC 1: GIẢI NÉN ĐÚNG CÁCH
+--------------------------------------------------------------------
+1. Giải nén TOÀN BỘ tệp .zip ra một thư mục cố định trên máy
+   (ví dụ: C:\SoHop\ hoặc D:\Tools\SoHop\).
+2. KHÔNG chạy trực tiếp bên trong tệp .zip và KHÔNG tách riêng tệp
+   RTMeeting.Tray.exe khỏi thư mục (cần giữ nguyên các thư mục
+   Assets\, models\, cùng ffmpeg.exe, RTMeeting.Worker.exe và
+   limits.config.json).
+
+--------------------------------------------------------------------
+BƯỚC 2: MỞ ỨNG DỤNG & ĐĂNG NHẬP GOOGLE
+--------------------------------------------------------------------
+1. Bấm đúp vào tệp: RTMeeting.Tray.exe
+   (Nếu Windows SmartScreen hiện cảnh báo lần đầu, bấm
+   "More info" -> "Run anyway".)
+2. Lần đầu mở, cửa sổ Sổ Họp sẽ tự động hiện lên.
+3. Bấm nút "Đăng nhập Google" -> chọn tài khoản Google của bạn trên
+   trình duyệt -> cho phép đăng nhập.
+4. Sau khi thấy tên và email của bạn hiện chấm xanh trong mục
+   "Tài khoản", bạn đã có thể ghi âm và đồng bộ cuộc họp ngay lập tức!
+
+--------------------------------------------------------------------
+BƯỚC 3 (KHUYÊN DÙNG): NHẬP KHÓA CÁ NHÂN MIỄN PHÍ ĐỂ XỬ LÝ NHANH HƠN
+--------------------------------------------------------------------
+Bạn vẫn ghi âm và tạo biên bản được ngay cả khi chưa nhập khóa (ứng
+dụng sẽ tự dùng bộ nhận diện tích hợp trên máy sau khi dừng ghi âm).
+
+Tuy nhiên, nếu bạn thường xuyên ghi các cuộc họp dài (30 phút - 2 giờ)
+hoặc họp có tiếng Anh xen tiếng Việt, hãy tạo 1 khóa miễn phí riêng
+(chỉ mất 1 phút) để:
+- Xử lý cuốn chiếu từng đoạn 5 phút ngay trong lúc đang họp.
+- Không dùng chung hạn mức miễn phí với các thành viên khác.
+
+Cách lấy khóa miễn phí:
+1. Mở trình duyệt vào: https://aistudio.google.com/apikey
+2. Đăng nhập bằng tài khoản Google của bạn -> bấm "Create API key".
+3. Sao chép khóa vừa tạo.
+4. Mở cửa sổ Sổ Họp -> cuộn xuống mục "Khóa kết nối mở rộng (tùy chọn)"
+   -> dán vào ô "Khóa dịch vụ chính" -> bấm "Lưu khóa bảo mật".
+   (Khóa được mã hóa an toàn ngay trên Windows của máy bạn.)
+
+--------------------------------------------------------------------
+BƯỚC 4: GHI ÂM & CHIA SẺ CUỘC HỌP CHO NHÓM
+--------------------------------------------------------------------
+- Tự động phát hiện cuộc gọi: Khi bạn vào Google Meet, Teams, Zoom,
+  Zalo..., Sổ Họp sẽ hiện thông báo hỏi trước khi ghi.
+- Ghi thủ công: Bấm biểu tượng hình cầu xanh ở khay hệ thống góc dưới
+  bên phải -> bấm "Bắt đầu ghi âm".
+- Phím tắt nhanh:
+    Ctrl + Shift + M  : Bật / tắt micro nhanh khi đang ghi
+    Ctrl + Shift + B  : Đánh dấu khoảnh khắc quan trọng
+- Họp nội bộ nhạy cảm: Tích "Chế độ họp mật (giữ dữ liệu nội bộ)"
+  trước khi bấm ghi.
+- Xem lại & chia sẻ cho thành viên khác:
+  1. Bấm nút "Mở web" (hoặc vào https://rtmeeting.samnach52.workers.dev).
+  2. Chọn cuộc họp cần chia sẻ -> vào tab "Chia sẻ".
+  3. Nhập email Google của đồng nghiệp -> chọn quyền Xem hoặc Sửa.
+
+--------------------------------------------------------------------
+LƯU Ý VỀ GIẤY PHÉP BỘ NHẬN DIỆN OFFLINE
+--------------------------------------------------------------------
+Bản đầy đủ có kèm bộ nhận diện tiếng Việt offline trên máy (chỉ dành
+cho mục đích cá nhân / phi thương mại). Nếu nhóm dùng cho mục đích
+thương mại của công ty, chỉ cần mở tệp limits.config.json và đổi
+"enabled": true trong mục "gipformer" thành "enabled": false (hoặc
+xóa thư mục models\gipformer1.5-68M-rnnt) — ứng dụng vẫn hoạt động
+đầy đủ với các thành phần giấy phép mở và khóa cá nhân.

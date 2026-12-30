@@ -1,0 +1,16 @@
+{
+  "clips": [],
+  "format_example": {
+    "id": "meeting_01_seg_01",
+    "audio_path": "eval/audio/meeting_01_seg_01.wav",
+    "note": "Thay bang du lieu hop that cua ban (gom it nhat 1 doan 2 giong nu cung phong).",
+    "reference_text": "Lui ban giao module thanh toan sang 17/01 vi chua co API key ngan hang.",
+    "hypotheses": {
+      "gipformer_1_5": "",
+      "gemini_transcribe": "",
+      "groq_whisper_v3": "",
+      "workers_ai_whisper_turbo": "",
+      "ensemble": ""
+    }
+  }
+}

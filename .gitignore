@@ -1,0 +1,41 @@
+# Local secrets & keys
+.env
+.env.*
+*.local
+.dev.vars
+*.pfx
+*.key
+
+# Audio & real evaluation data (private)
+eval/audio/
+eval/results/
+*.wav
+*.flac
+*.opus
+*.m4a
+*.mp3
+*.ogg
+
+# Local ONNX models (large binaries)
+models/
+*.onnx
+
+# .NET build artifacts
+desktop/**/bin/
+desktop/**/obj/
+desktop/publish/
+dist/
+*.user
+
+# Node / Web / Cloudflare artifacts
+cloud/node_modules/
+cloud/web/node_modules/
+cloud/web/dist/
+cloud/.wrangler/
+.wrangler/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
